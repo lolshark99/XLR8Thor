@@ -1,5 +1,4 @@
-#include<stdio.h>
-
+#define PRINT (*(volatile int *)0x100)   // writing here = "printing"
 
 int fibbo(int n){
     if(n <= 1){
@@ -10,15 +9,10 @@ int fibbo(int n){
     }
 }
 
-int main(){
-    int x;
-    printf("Enter the number");
-    scanf("%d" ,&x);
-    int ans = 0;
-    //ans = fibbo(x);
+int main(void){
+    volatile int x = 10;                 // no keyboard, so x is fixed in the code
     for(int i = 0 ; i < x ; i++){
-        printf("%d ", fibbo(i));
+        PRINT = fibbo(i);                // instead of printf("%d ", fibbo(i));
     }
-    printf("\n");
     return 0;
 }
