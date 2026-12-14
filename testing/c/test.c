@@ -1,4 +1,4 @@
-#define PRINT (*(volatile int *)0x100)   // writing here = "printing"
+#define PRINT (*(volatile int *)0x100)   
 
 int fibbo(int n){
     if(n <= 1){
@@ -10,9 +10,9 @@ int fibbo(int n){
 }
 
 int main(void){
-    volatile int x = 10;                 // no keyboard, so x is fixed in the code
+    volatile int x = 10;                 
     for(int i = 0 ; i < x ; i++){
-        PRINT = fibbo(i);                // instead of printf("%d ", fibbo(i));
+        PRINT = fibbo(i);               
     }
     return 0;
 }
