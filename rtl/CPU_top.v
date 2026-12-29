@@ -2,7 +2,8 @@
 
 module cpu_top (
     input wire sys_clk,
-    input wire sys_rst
+    input wire sys_rst,
+    output_reg [31:0] reg_out
 );
 
     // =====================================================
