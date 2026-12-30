@@ -3,10 +3,11 @@ module fib_tb;
 
     reg clk= 0;
     reg rst = 1;
-
+    wire [31:0] reg_out;
     cpu_top dut(
         .sys_clk(clk),
-        .sys_rst(rst)
+        .sys_rst(rst),
+        .reg_out(reg_out)
     );
     defparam dut.u_imem.MEM_FILE = "testing/c/test.hex";
 
@@ -23,7 +24,7 @@ module fib_tb;
 
         for(i = 0 ; i < 10000; i = i + 1)begin
             if(dut.current_pc == 32'h8 && dut.fetched_instr == 32'h0000006f)begin
-               $display("Done after %0d cycles, x10 = %0d", i, dut.u_rf.regis[10]);
+               $display("Done after %0d cycles, x10 = %0d , reg_out = %0d", i, dut.u_rf.regis[10] , reg_out);
                $finish; 
             end
             @(posedge clk) ; #1;
