@@ -4,12 +4,13 @@ module cpu_top_tb;
 
     reg tb_clk = 0;
     reg tb_rst = 1;
+    wire [31:0] reg_out;
 
-    cpu_top dut (
-        .sys_clk (tb_clk),
-        .sys_rst (tb_rst)
+    cpu_top dut(
+        .sys_clk(clk),
+        .sys_rst(rst),
+        .reg_out(reg_out)
     );
-
     always #5 tb_clk = ~tb_clk;
 
     initial begin

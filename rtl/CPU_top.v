@@ -3,7 +3,7 @@
 module cpu_top (
     input wire sys_clk,
     input wire sys_rst,
-    output_reg [31:0] reg_out
+    output reg [31:0] reg_out
 );
 
     // =====================================================
@@ -161,7 +161,12 @@ module cpu_top (
             default: wb_data = 32'b0;
         endcase
     end
-
+    always @(posedge sys_clk) begin
+        if (sys_rst)
+            reg_out <= 32'b0;
+        else if (ctrl_mem_write && alu_out == 32'h100)
+            reg_out <= reg_read2;
+    end
 endmodule
 
 `default_nettype wire
